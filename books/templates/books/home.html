@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental bookstore</title>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: url('{% static "images/7.jpg" %}') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            position: relative; /* Set relative positioning for the body */
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px white;
+        }
+
+        .nav-links {
+            position: absolute;
+            top: 20px;
+            right: 20px; /* Positioning at the top right corner */
+            display: flex;
+            gap: 20px; /* Space between the links */
+        }
+
+        a {
+            display: inline-block;
+            background-color: #5A67D8;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        a:hover {
+            background-color: #434190;
+            transform: translateY(-2px);
+        }
+        p{
+            color: white;
+            text-shadow: 1px 1px 3px black;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-links">
+        <a href="{% url 'about_us' %}">About Us</a>
+        
+    </div>
+    <h1>Welcome to the Rental Bookstore</h1>
+    <a href="{% url 'book_list' %}">View Books</a>
+    <h2>contact us</h2>
+    <h3>
+    <p>Rottigoundanur road thirumalayampalayam post chavadi coimbatore-641105</p>
+    <p> email:rentalbooks@gmail.com </p>
+    <p> contact no:9876543210 </p>
+    </p>
+</h3>
+</body>
+</html>

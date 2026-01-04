@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submitted Comments</title>
+</head>
+<body>
+    <h1>Submitted Comments</h1>
+    <ul>
+        {% for comment in comments %}
+            <li>
+                <strong>{{ comment.name }}</strong> ({{ comment.email }}) said:<br>
+                "{{ comment.message }}"
+                <em>on {{ comment.submitted_at }}</em>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

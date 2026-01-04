@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - BooksRun Rental Service</title>
+
+    <style>
+        body {
+            background-color: #a48c04be; /* Thick yellow background */
+            color: #333; /* Dark text color for contrast */
+            font-family: 'Arial', sans-serif; /* Set the font style */
+            margin: 0;
+            padding: 20px;
+            position: relative; /* Positioning context for absolute elements */
+        }
+
+        h1, h2 {
+            color: #333; /* Darker color for headings */
+        }
+
+        p, ul, li {
+            font-size: 16px;
+            line-height: 1.6; /* Improve readability */
+        }
+
+        blockquote {
+            font-style: italic;
+            margin: 10px 0;
+            padding-left: 10px;
+            border-left: 4px solid #333; /* Styling for blockquote */
+        }
+
+        ul {
+            margin-left: 20px; /* Indent for lists */
+        }
+
+        .back-button {
+            position: absolute; /* Position the button */
+            top: 20px; /* Distance from the top */
+            right: 20px; /* Distance from the right */
+            padding: 10px 20px; /* Padding for the button */
+            background-color: #5cb85c; /* Button background */
+            color: white;
+            border: none;
+            border-radius: 5px; /* Rounded corners */
+            text-decoration: none; /* Remove underline */
+            font-size: 16px; /* Font size */
+            transition: background-color 0.3s; /* Smooth transition */
+        }
+
+        .back-button:hover {
+            background-color: #4cae4c; /* Darker shade on hover */
+        }
+    </style>
+
+</head>
+<body>
+    <!-- Back to Home Page Button -->
+    <a href="{% url 'home' %}" class="back-button">Back to Home</a>
+
+    <h1>About Us</h1>
+
+    <h2>BooksRun's Rental Service</h2>
+    <p>BooksRun is a reliable online platform that allows students and readers to rent educational materials and books with ease. Our rental services are straightforward and user-friendly, requiring just a few simple steps to place an order. Once you've placed an order, we ensure quick shipment, and you can track your delivery easily.</p>
+    <p>At BooksRun, we also prioritize the convenience of returning rented books. We offer <strong>free shipping</strong> with a <strong>prepaid shipping label</strong>, making the entire rental process both cost-effective and hassle-free.</p>
+
+    <h2>Rental Terms</h2>
+    <ul>
+        <li><strong>Flexible Rental Period</strong>: When renting with us, you can choose a rental period ranging from <strong>30 to 360 days</strong>.</li>
+        <li><strong>No Extra Fees</strong>: If you return the book before the agreed rental term, there are no additional charges.</li>
+        <li><strong>Extension Option</strong>: You can extend your rental by <strong>15 days for $15</strong>, giving you extra time when you need it.</li>
+    </ul>
+    <p>Our goal is to help students focus on their studies without breaking the bank.</p>
+
+    <h2>Rental Returns</h2>
+    <p>Returning your rental is easy and flexible to fit your schedule. If you finish using the book earlier than the due date, you can return it <strong>without any additional fees</strong>.</p>
+    <ul>
+        <li>Use the <strong>prepaid shipping label</strong> provided, which saves you from unnecessary shipping costs.</li>
+        <li>Ensure that the book is returned in the same condition it was received. Proper packing is crucial to avoid damage during transit.</li>
+    </ul>
+    <p>Upon receiving your return, we inspect the book for any damages or markings. <strong>Additional charges</strong> may apply if the book has been highlighted, written in, or damaged. As per our policy: 
+        <blockquote>"If a rental item is damaged to the point of being unusable, the user agrees that a purchase price will be charged."</blockquote>
+    </p>
+
+    <h2>Why Rent Books?</h2>
+    <p>Renting books through BooksRun offers several advantages:</p>
+    <ul>
+        <li><strong>Cost-Effective</strong>: Renting is much cheaper than buying. You can rent textbooks for <strong>half the purchase price</strong> or even less.</li>
+        <li><strong>No Resale Hassle</strong>: You don’t have to worry about reselling your books at the end of the term. We take care of both sending and receiving the books.</li>
+        <li><strong>Accessibility</strong>: Our rental services make textbooks more accessible to students who may not be able to afford expensive books, promoting educational equity.</li>
+        <li><strong>Convenience</strong>: No need to carry heavy books. Rentals can be extended easily, and for eTextbooks, you only download what you need.</li>
+        <li><strong>Eco-Friendly</strong>: Digital rentals reduce paper use, making them a more sustainable option.</li>
+    </ul>
+
+    <h2>Final Thoughts</h2>
+    <p>BooksRun is dedicated to making book rentals a convenient and affordable option for all readers, especially students. With transparent processes, free shipping, and easy returns, we strive to offer the best rental experience.</p>
+    <p>If you're looking to save money and access books with ease, consider renting from BooksRun. We’re here to make your book rental process smooth and customer-friendly.</p>
+
+    <h2>Why Renting Books is Beneficial</h2>
+    <p>Here are some key benefits of renting textbooks rather than buying them:</p>
+    <ul>
+        <li><strong>Less Expense</strong>: Renting is significantly cheaper than buying new textbooks—often at half the purchase price or less.</li>
+        <li><strong>No Reselling</strong>: There’s no need to resell books after your term is over. We handle the entire rental process, from shipping to returns.</li>
+        <li><strong>Accessibility</strong>: Rental programs make textbooks affordable and accessible for students, contributing to equal access to education.</li>
+        <li><strong>Convenience</strong>: Rentals are easily extendable, and you don’t have to worry about carrying heavy books—especially with eTextbooks.</li>
+        <li><strong>Sustainability</strong>: Renting reduces the environmental impact by minimizing the need for printed books.</li>
+    </ul>
+
+    <h2>Conclusion</h2>
+    <p>Renting textbooks is a smart, eco-friendly, and affordable option for students and readers alike. With our service, you'll enjoy <strong>cheaper prices</strong>, <strong>easy access</strong>, and a <strong>convenient return process</strong>. Explore the benefits of book rentals today with BooksRun!</p>
+</body>
+</html>

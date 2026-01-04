@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d1a600; /* Dark yellow background */
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: linear-gradient(135deg, #d1a600 25%, #f4e042 75%); /* Subtle gradient effect */
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #fff; /* White text for contrast */
+            position: absolute; /* Positioning at the top */
+            top: 20px; /* Distance from the top */
+            left: 50%;
+            transform: translateX(-50%); /* Center horizontally */
+        }
+
+        form {
+            background-color: #fff;
+            border-radius: 10px; /* More rounded corners */
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); /* Slightly more pronounced shadow */
+            padding: 30px;
+            width: 350px; /* Slightly wider form */
+            transition: transform 0.3s; /* Animation on hover */
+            margin-top: 60px; /* Space below the heading */
+        }
+
+        form:hover {
+            transform: scale(1.02); /* Slightly enlarge on hover */
+        }
+
+        div {
+            margin-bottom: 20px; /* Increased spacing between form elements */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px; /* Increased margin for better spacing */
+            font-weight: bold; /* Bold labels for emphasis */
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 12px; /* Increased padding for input fields */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Make padding part of total width */
+            transition: border-color 0.3s; /* Transition for border color */
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        textarea:focus {
+            border-color: #5cb85c; /* Highlight border color on focus */
+            outline: none; /* Remove default outline */
+        }
+
+        textarea {
+            resize: none; /* Prevent resizing */
+        }
+
+        button {
+            width: 100%;
+            padding: 12px; /* Increased padding for button */
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px; /* Slightly larger font size */
+            transition: background-color 0.3s; /* Transition for background color */
+        }
+
+        button:hover {
+            background-color: #4cae4c; /* Darker shade on hover */
+        }
+    </style>
+</head>
+<body>
+    <h1>Contact Us</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+            <label for="phone">Phone No:</label>
+            <input type="tel" id="phone" name="phone" required>
+        </div>
+        <div>
+            <label for="comments">Comments:</label>
+            <textarea id="comments" name="comments" rows="4" required></textarea>
+        </div>
+        <div>
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+</body>
+</html>

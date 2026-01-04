@@ -1,0 +1,148 @@
+<!-- books/templates/books/add_book.html -->
+{% load static %}
+<h2>Add Book</h2>
+
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: url('{% static "images/1.jpg" %}') no-repeat center center fixed; /* Set background image */
+        background-size: cover; /* Cover the entire viewport */
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    h2 {
+        font-size: 36px;
+        color: #5f0b94; /* Dark text for contrast */
+        margin-bottom: 30px;
+        text-align: center;
+        font-weight: 700; /* Increased font weight */
+        text-transform: uppercase; /* Uppercase text for a modern look */
+        letter-spacing: 1px; /* Letter spacing for readability */
+        background-color: rgba(255, 255, 255, 0.9); /* Slightly opaque white background */
+        padding: 20px; /* Padding for spaciousness */
+        border-radius: 12px; /* Rounded corners */
+        box-shadow: 0 4px 15px rgba(239, 227, 227, 0.1); /* Subtle shadow for depth */
+        transition: box-shadow 0.3s ease; /* Smooth transition for shadow */
+    }
+
+    h2:hover {
+        box-shadow: 0 6px 20px rgba(185, 219, 217, 0.2); /* Deeper shadow on hover */
+    }
+
+    form {
+        background-color: rgba(255, 255, 255, 0.95); /* Slightly more opaque */
+        padding: 40px; /* Increased padding for spaciousness */
+        border-radius: 16px; /* More rounded corners */
+        box-shadow: 0 12px 30px rgba(227, 221, 221, 0.15); /* Deeper shadow for depth */
+        width: 100%;
+        max-width: 600px;
+        transition: transform 0.2s;
+        display: flex; /* Flexbox for form layout */
+        flex-direction: column; /* Stack children vertically */
+    }
+
+    form:hover {
+        transform: scale(1.03); /* Slightly larger scale on hover */
+    }
+
+    form button {
+        background-color: #6B46C1; /* Changed to a more vibrant color */
+        color: rgb(224, 127, 127);
+        padding: 14px 28px; /* Increased padding */
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+        font-weight: 600; /* Increased font weight for emphasis */
+        margin-top: 20px; /* Added margin for spacing */
+        position: relative; /* For positioning pseudo-element */
+        overflow: hidden; /* To clip the pseudo-element */
+    }
+
+    form button::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(185, 22, 22, 0.2); /* White overlay */
+        transform: translateY(-100%); /* Start hidden */
+        transition: transform 0.3s ease; /* Smooth transition */
+    }
+
+    form button:hover::after {
+        transform: translateY(0); /* Slide overlay down on hover */
+    }
+
+    form button:hover {
+        background-color: #553C9A; /* Darker shade on hover */
+        transform: translateY(-3px); /* Increased hover effect */
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 30px; /* Increased margin for spacing */
+        color: #5715ba; /* Match button color */
+        background-color:white;
+        text-decoration:black;
+        font-size: 18px;
+        transition: color 0.3s ease, transform 0.3s ease; /* Added transform for hover */
+        font-weight: 500;
+        padding: 10px 20px; /* Added padding for spacing */
+        border-radius: 8px; /* Rounded corners */
+        border: 2px solid transparent; /* Initial border */
+    }
+
+    a:hover {
+        color: #553C9A; /* Darker shade on hover */
+        text-decoration:black; /* Remove underline */
+        transform: translateY(-2px); /* Lift effect on hover */
+        border-color: #6B46C1; /* Border color change on hover */
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+        width: 100%;
+        padding: 14px; /* Increased padding for inputs */
+        margin: 15px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc; /* Slightly darker border color */
+        box-sizing: border-box;
+        font-size: 16px;
+        transition: border 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    textarea:focus {
+        border: 2px solid #6B46C1; /* Thicker border on focus */
+        outline: none; /* Remove default outline */
+    }
+
+    label {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 5px;
+        font-weight: 600; /* Increased font weight */
+    }
+</style>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+<a href="{% url 'book_list' %}">Back to Book List</a>
+
+

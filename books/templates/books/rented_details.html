@@ -1,0 +1,126 @@
+<!-- books/templates/books/rented_details.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rented Books</title>
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: url('{% static "images/5.jpg" %}') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px white;
+        }
+
+        table {
+            width: 100%;
+            max-width: 800px;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: white;
+        }
+
+        thead {
+            background-color: #5A67D8;
+            color: black;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #5A67D8;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        a:hover {
+            background-color: #434190;
+            transform: translateY(-2px);
+        }
+
+        td[colspan="5"] {
+            text-align: center;
+            font-style: italic;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <h1>Rented Books</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Book Title</th>
+                <th>Renter Name</th>
+                <th>Rental Date</th>
+                <th>Due Date</th>
+                <th>Returned Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for rent in rented_books %}
+            <tr>
+                <td>{{ rent.book.title }}</td>
+                <td>{{ rent.renter_name }}</td>
+                <td>{{ rent.rented_on|date:"F j, Y" }}</td>
+                <td>{{ rent.due_date|date:"F j, Y" }}</td>
+                <td>
+                    {% if rent.returned_on %}
+                        {{ rent.returned_on|date:"F j, Y" }}
+                    {% else %}
+                        Not returned yet
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No books rented yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'book_list' %}">Back to Book List</a>
+</body>
+</html>
+
+

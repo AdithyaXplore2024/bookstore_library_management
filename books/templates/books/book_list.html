@@ -1,0 +1,139 @@
+<!-- books/templates/books/book_list.html -->
+{% load static %}  <!-- Load the static template tag library -->
+
+
+<!-- Back to Home Page Button -->
+<a href="{% url 'home' %}" class="back-button">Back to Home</a>
+<h2>Book List</h2>
+
+<style>
+    body {
+        
+        font-family: 'Roboto', sans-serif;
+        background: url('{% static "images/2.jpg" %}') no-repeat center center fixed; /* Centered and fixed background */
+        background-size: cover; /* Cover the entire viewport */
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh; /* Ensure full height */
+    }
+    
+    h2 {
+        font-size: 32px;
+        color: #333;
+        margin-bottom: 20px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    table {
+        width: 100%;
+        max-width: 800px;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+        background-color: white;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+        transition: background-color 0.3s ease; /* Smooth background transition */
+    }
+
+    th {
+        background-color: #5A67D8;
+        color: white;
+        font-weight: bold;
+        text-transform: uppercase; /* Uppercase for headers */
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1; /* Slightly darker on hover */
+    }
+
+    a {
+        color: #5A67D8;
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 4px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    a:hover {
+        background-color: #5A67D8;
+        color: white;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .actions a {
+        padding: 6px 12px;
+        font-size: 14px;
+        border: 1px solid #5A67D8; /* Outline for actions */
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .actions a:hover {
+        background-color: #5A67D8;
+        color: white;
+    }
+
+    .button {
+        display: inline-block;
+        margin-top: 20px;
+        background-color: #5A67D8;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        text-align: center;
+        transition: background-color 0.3s ease;
+    }
+
+    .button:hover {
+        background-color: #434190;
+    }
+</style>
+
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Price</th>
+        <th>Available Copies</th>
+        <th>Actions</th>
+    </tr>
+    {% for book in books %}
+    <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.price }}</td>
+        <td>{{ book.available_copies }}</td>
+        <td class="actions">
+            <a href="{% url 'rent_book' book.id %}">Rent</a>
+            <a href="{% url 'update_book' book.id %}">Update</a>
+            <a href="{% url 'delete_book' book.id %}">Delete</a>
+            <a href="{% url 'return_book' book.id %}">Return</a> <!-- New Return link -->
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a class="button" href="{% url 'add_book' %}">Add New Book</a>
+<a class="button" href="{% url 'rented_details' %}">Rented Details</a>
+
+
+

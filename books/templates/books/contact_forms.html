@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - BooksRun Rental Service</title>
+
+    <style>
+        body {
+            background-color: #f4f4f9; /* Soft background color */
+            color: #333; /* Dark text for contrast */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern font */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem; /* Larger and modern heading */
+            color: #2d3748; /* Darker gray text */
+        }
+
+        form {
+            max-width: 500px; /* Smaller, more concise form width */
+            width: 100%;
+            margin-top: 20px; /* Space between heading and form */
+            background-color: #ffffff; /* White form background */
+            padding: 25px 30px;
+            border-radius: 10px; /* Larger rounded corners */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Deeper shadow for better effect */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px; /* Extra space below label */
+            font-weight: 600; /* Slightly bolder text */
+            color: #2d3748; /* Darker color for labels */
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%; /* Full width */
+            padding: 12px; /* Extra padding for a more modern feel */
+            margin-bottom: 20px; /* Extra space below inputs */
+            border: 1px solid #e2e8f0; /* Light gray border */
+            border-radius: 6px; /* Softer corners */
+            font-size: 1rem; /* Larger font for inputs */
+        }
+
+        input[type="submit"] {
+            background-color: #3182ce; /* Modern blue button */
+            color: #fff; /* White text */
+            border: none;
+            padding: 14px; /* More padding for a robust button */
+            border-radius: 6px; /* Smooth rounded corners */
+            cursor: pointer;
+            font-size: 1.1rem; /* Larger text */
+            width: 100%; /* Full width button */
+            transition: background-color 0.3s ease; /* Smooth hover transition */
+        }
+
+        input[type="submit"]:hover {
+            background-color: #2b6cb0; /* Slightly darker on hover */
+        }
+
+        h2 {
+            margin-top: 40px; /* Space above other contact methods */
+            color: #2d3748; /* Same text color for consistency */
+            font-size: 1.8rem; /* Slightly larger for importance */
+            text-align: center;
+        }
+
+        p, ul {
+            text-align: center; /* Center align for all text */
+            color: #4a5568; /* Softer dark color for text */
+        }
+
+        ul {
+            list-style-type: none; /* Remove default bullet points */
+            padding: 0;
+        }
+
+        ul li {
+            margin: 10px 0; /* Space between list items */
+        }
+
+        a {
+            color: #3182ce; /* Blue link color */
+            text-decoration: none; /* Remove underline */
+            font-weight: 500; /* Slightly bolder */
+        }
+
+        a:hover {
+            text-decoration: underline; /* Underline on hover */
+        }
+
+        @media (max-width: 600px) {
+            form {
+                padding: 20px; /* Adjust padding for smaller screens */
+            }
+
+            h1 {
+                font-size: 2rem; /* Smaller heading for mobile */
+            }
+
+            input[type="submit"] {
+                font-size: 1rem; /* Adjust button text size */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Contact Us</h1>
+
+    <p>If you have any questions or comments, feel free to reach out to us. We're here to help!</p>
+    
+    <form action="{% url 'submit_contact' %}" method="post">
+        {% csrf_token %}
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Your Message:</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <input type="submit" value="Send Message">
+    </form>
+
+    <h2>Other Contact Methods</h2>
+    <p>You can also reach us through:</p>
+    <ul>
+        <li>Email: <a href="mailto:support@booksrun.com">support@booksrun.com</a></li>
+        <li>Phone: <strong>(123) 456-7890</strong></li>
+        <li>Address: 123 Book Lane, Reading City, ABC 12345</li>
+    </ul>
+
+</body>
+</html>
